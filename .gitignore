@@ -1,0 +1,5 @@
+node_modules/
+test/fixture/dist/
+test/fixture/dist-replace/
+test/fixture/.astro/
+*.lucy.d.ts
