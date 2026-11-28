@@ -1,0 +1,47 @@
+---
+// Each machine with a view is a component, named after it. Its props are
+// the machine's starting context.
+import { Greeter } from '../machines/greeter.lucy';
+import { Form } from '../machines/form.lucy';
+import { TodoList } from '../machines/todos.lucy';
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucy in Astro</title>
+  <style is:global>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    h2 { font-size: 1.1rem; margin: 2.5rem 0 .25rem; }
+    .about { color: #666; margin: 0 0 1rem; }
+    .example { border: 1px solid #ddd; border-radius: 6px; padding: 1rem; }
+    .greeting { display: block; margin-bottom: .5rem; }
+    .note textarea { display: block; width: 100%; min-height: 4rem; margin-bottom: .5rem; }
+    .status { color: #555; }
+    .status--error { color: #b00; }
+    .preview { color: #555; }
+    .todos ul { padding-left: 1.25rem; }
+    .todo button { margin-left: .5rem; }
+    .todo[data-done] span { text-decoration: line-through; color: #888; }
+  </style>
+</head>
+<body>
+  <h1>Lucy in Astro</h1>
+  <p class="about">Each machine is rendered to HTML on the server with <code>render()</code>. With a <code>client:</code> directive it starts again in the browser, where its view replaces the server's HTML.</p>
+
+  <h2>1. Server only</h2>
+  <p class="about">No directive: the page has the HTML and no JavaScript for it.</p>
+  <div class="example" id="static"><Greeter name="Ada <Lovelace>" /></div>
+
+  <h2>2. A name field</h2>
+  <p class="about"><code>client:load</code>, starting with a name from the server.</p>
+  <div class="example" id="greeter"><Greeter name="Ada" client:load /></div>
+
+  <h2>3. Parts that depend on state</h2>
+  <p class="about">Put "fail" in the note to see the second part.</p>
+  <div class="example" id="form"><Form note="hello" client:visible /></div>
+
+  <h2>4. A list of machines with views</h2>
+  <div class="example" id="todos"><TodoList client:load /></div>
+</body>
+</html>
