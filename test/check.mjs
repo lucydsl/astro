@@ -27,6 +27,7 @@ const island = id => document.querySelector(`#${id} astro-island`);
 assert.equal(island('greeter').querySelector('.greeting').textContent, 'Name: Ada');
 assert.equal(island('form').querySelector('.preview').textContent, 'Draft: hello');
 assert.ok(island('todos').querySelector('section.todos ul'));
+assert.ok(island('todos').querySelector('.clear').hidden, 'nothing to clear');
 
 // The browser's modules have no render(): the client gets the DOM target.
 // With hydration the greeter, which nothing spawns, has no markup to parse,
@@ -71,5 +72,10 @@ const form = todos.querySelector('form');
 form.querySelector('input').value = 'milk';
 form.dispatchEvent(new window.Event('submit', { cancelable: true }));
 assert.deepEqual([...todos.querySelectorAll('.todo span')].map(s => s.textContent), ['milk']);
+const clear = todos.querySelector('.clear');
+assert.equal(clear.hidden, false, 'something to clear');
+clear.dispatchEvent(new window.Event('click'));
+assert.equal(todos.querySelectorAll('.todo').length, 0, 'clear takes out every item');
+assert.equal(clear.hidden, true, 'nothing to clear again');
 
 console.log('ok - server HTML, and the client takes over');
