@@ -1,6 +1,6 @@
 // {todos} is a list of machines that have views. append and remove each
 // change one machine in it, so the compiler adds or removes that one's
-// root element, with no list to compare.
+// root element, with no list to compare; clear takes out all of them.
 use './dom.js' { preventDefault, formTitle, clearForm, isChecked }
 
 machine todoItem {
@@ -32,6 +32,7 @@ machine todoList {
       list = self
     }) => action(clearForm) => ready
     removedTodo => remove(todos, event.data) => ready
+    clear => clear(todos) => ready
   }
 
   view {
@@ -41,6 +42,7 @@ machine todoList {
         <button>Add</button>
       </form>
       <ul>{todos}</ul>
+      <button type="button" class="clear" hidden={!todos.length} on:click={clear}>Clear</button>
     </section>
   }
 }
