@@ -4,6 +4,7 @@
 import { Greeter } from '../machines/greeter.lucy';
 import { Form } from '../machines/form.lucy';
 import { TodoList } from '../machines/todos.lucy';
+import { Menu } from '../machines/menu.lucy';
 ---
 <html lang="en">
 <head>
@@ -23,6 +24,7 @@ import { TodoList } from '../machines/todos.lucy';
     .todos ul { padding-left: 1.25rem; }
     .todo button { margin-left: .5rem; }
     .todo[data-done] span { text-decoration: line-through; color: #888; }
+    .menu__footer { color: #666; font-size: .875rem; }
   </style>
 </head>
 <body>
@@ -43,5 +45,17 @@ import { TodoList } from '../machines/todos.lucy';
 
   <h2>4. A list of machines with views</h2>
   <div class="example" id="todos"><TodoList client:load /></div>
+
+  <h2>5. Slots</h2>
+  <p class="about">A menu around HTML the page rendered: the default slot is the key <code>children</code>, a named slot the key of its name, each placed with <code>set:html</code>. The greeter inside is an island of its own.</p>
+  <div class="example" id="menu">
+    <Menu client:load>
+      <ul class="links"><li><a href="/one">One &amp; only</a></li><li><a href="/two">Two</a></li></ul>
+      <Greeter name="Inside" client:load />
+      <p slot="footer" class="fine">Small print</p>
+    </Menu>
+  </div>
+  <p class="about">Server only, with no directive: the slot's HTML is in the page as it is.</p>
+  <div class="example" id="menu-static"><Menu><ul class="links"><li>Static</li></ul></Menu></div>
 </body>
 </html>

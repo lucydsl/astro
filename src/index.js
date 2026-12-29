@@ -15,6 +15,9 @@ import lucyVite from '@lucy/vite';
  * the browser it is compiled for the DOM, started with the same props, and
  * its view takes the place of the server's HTML.
  *
+ * Slots are context keys: the default slot is children, and a named slot
+ * the key of its name, which the view places with set:html.
+ *
  * With hydrate: true, the browser's machine takes over the server's HTML
  * instead, keeping its nodes. Both sides are then compiled for it, and
  * client:only can't be used, as there is no HTML to take over.
