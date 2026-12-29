@@ -1,5 +1,6 @@
 // The server side of the renderer. A component is a Lucy factory compiled
 // for the ssr target, so the machine it makes has render().
+import { slotContext } from './slots.js';
 
 function create(Component, props) {
   return Component({ context: { ...props } });
@@ -19,10 +20,14 @@ function check(Component, props) {
   }
 }
 
-function renderToStaticMarkup(Component, props) {
+function renderToStaticMarkup(Component, props, slots, metadata) {
+  // Slots are context keys, children and each named slot's name, with the
+  // HTML Astro rendered for them, which set:html in the view writes.
+  const tag = metadata?.hydrate ? 'astro-slot' : 'astro-static-slot';
+  const context = slotContext(props, slots, tag, metadata?.displayName);
   // The machine is started, so the view is that of its initial state, and
   // stopped once rendered, so it leaves no timers or children running.
-  const machine = create(Component, props).start();
+  const machine = Component({ context }).start();
   try {
     return { html: machine.render() };
   } finally {

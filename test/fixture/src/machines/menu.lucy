@@ -1,0 +1,18 @@
+// A menu around HTML Astro rendered: the component's default slot is the
+// context key `children`, and a named slot (slot="footer") is the key of
+// its name. set:html places each in the view, unescaped.
+machine menu {
+  initial state closed {
+    toggle => assign(open, true) => opened
+  }
+
+  state opened {
+    toggle => assign(open, false) => closed
+  }
+
+  view {
+    <button type="button" class="toggle" on:click={toggle}>Menu</button>
+    <nav class="menu" hidden={!open} set:html={children}></nav>
+    <footer class="menu__footer" set:html={footer}></footer>
+  }
+}
